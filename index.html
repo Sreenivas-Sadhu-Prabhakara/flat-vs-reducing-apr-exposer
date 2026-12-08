@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Flat-vs-Reducing APR Exposer — the true cost of a loan quote · Open MSME</title>
+  <meta name="description" content="Enter the amount, tenor and the flat rate or EMI a lender quoted; see the true reducing-balance APR, total interest, a full amortization table, and up to four offers side by side. Free, runs in your browser — for small businesses in India and the Philippines.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Flat-vs-Reducing APR Exposer · Open MSME">
+  <meta property="og:description" content="A &quot;12% flat&quot; loan can really cost over 21%. Turn any flat rate or EMI into the true reducing-balance APR and compare offers side by side.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">apr exposer</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Finance · India &amp; Philippines</div>
+        <h1>What is that loan really costing you?</h1>
+        <p class="lede">Lenders quote a flat rate or a comfortable installment. Enter what they quoted and see the true reducing-balance APR, the total interest, every installment split into interest and principal — and up to four offers side by side.</p>
+        <div class="who">
+          <span class="pill">Loans, BNPL plans &amp; advances</span>
+          <span class="pill">Flat rate, EMI or reducing rate</span>
+          <span class="pill">Runs in your browser</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Currency">
+          <button type="button" data-cur="INR" aria-pressed="true">₹ INR</button>
+          <button type="button" data-cur="PHP" aria-pressed="false">₱ PHP</button>
+        </div>
+        <span class="sp"></span>
+        <button class="btn primary" id="add" type="button">Add an offer</button>
+        <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+        <button class="btn ghost" id="reset" type="button">Reset to example</button>
+      </div>
+
+      <h2 class="sr">Offers</h2>
+      <div class="mgrid" id="offers"></div>
+
+      <section class="card wide" aria-labelledby="cmp-h">
+        <h2 id="cmp-h">Side by side</h2>
+        <p class="verdict" id="verdict" role="status"></p>
+        <div class="tablewrap">
+          <table class="breakdown" id="compare"></table>
+        </div>
+        <p class="fine">APR here is the reducing-balance rate per installment period × the number of periods in a year. The effective annual rate also compounds it, and is the fair yardstick when offers repay at different intervals. Lenders' own disclosures may annualise either way — check current rules.</p>
+      </section>
+
+      <section class="card wide" aria-labelledby="am-h">
+        <h2 id="am-h">Amortization table</h2>
+        <div class="seg" id="am-pick" role="group" aria-label="Offer to show"></div>
+        <p class="fine" id="am-note"></p>
+        <div class="tablewrap">
+          <table class="breakdown" id="amort"></table>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>A <strong>flat rate</strong> charges interest on the full amount borrowed for the whole term, even though you hand part of it back with every installment. A <strong>reducing-balance rate</strong> charges interest only on what you still owe. The two are not comparable: the same loan has a flat rate that is much lower than its reducing rate, which is why a flat quote looks cheap.</p>
+        <p>This tool takes what the lender told you — a flat rate, or just the installment — works out every installment, and then finds the one reducing-balance rate at which those installments exactly repay the money you received. That rate, per installment period, multiplied by the periods in a year, is the <strong>APR</strong>. Upfront fees and charges are treated as cash you never received, so they push the APR up further.</p>
+
+        <h2>Worked example</h2>
+        <p>Borrow <strong>1,00,000</strong> for 12 months at <strong>“10% flat”</strong>. Interest is <code>1,00,000 × 10% × 1 year = 10,000</code>, so you repay 1,10,000 in installments of 9,166.67. But after six months you have already returned about half the money while still paying interest on all of it. The reducing-balance rate that produces the same installments is <strong>17.97% a year</strong> — nearly double the quote. A genuine 10% reducing-balance loan would cost 8,791.59 a month and 5,499.05 in interest, a little over half as much.</p>
+        <p>Add a 2,000 processing fee deducted from the disbursal and you only receive 98,000 for the same installments: the APR rises to about 22%.</p>
+
+        <h2>The rules behind it</h2>
+        <div class="tablewrap">
+          <table class="breakdown rules">
+            <thead><tr><th>Where</th><th>Rule</th><th>What it asks of lenders</th><th>What this tool does with it</th></tr></thead>
+            <tbody>
+              <tr><td>India</td><td>RBI circular “Key Facts Statement (KFS) for Loans &amp; Advances”, 15 April 2024</td><td>Retail and MSME term-loan borrowers must get a KFS showing the Annual Percentage Rate — interest plus all other charges — with the APR computation and an amortization schedule.</td><td>Computes an all-in APR and schedule from the quote so you can check the lender’s KFS, or ask for one.</td></tr>
+              <tr><td>India</td><td>RBI “Guidelines on Digital Lending”, 2 September 2022 (and the RBI directions that carry them forward)</td><td>Digital loans must disclose the all-inclusive cost as an APR upfront in the KFS.</td><td>Treats upfront fees as part of the cost of credit, not as a separate line.</td></tr>
+              <tr><td>Philippines</td><td>Republic Act No. 3765, the Truth in Lending Act</td><td>Before the loan, the creditor must disclose in writing the finance charge in pesos and as a simple annual rate on the outstanding unpaid balance.</td><td>Shows the finance charge (interest + fees) and the rate on the outstanding balance.</td></tr>
+              <tr><td>Philippines</td><td>BSP Circular No. 730, series of 2011 (updated Truth in Lending rules)</td><td>BSP-supervised lenders must disclose the effective interest rate — the rate that discounts the scheduled payments back to the net loan proceeds.</td><td>Uses the same discounted-cash-flow method; shows both the nominal APR and the compounded effective annual rate.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">No statutory rate, cap or threshold is built in — every figure is your own input. Which lenders and loans each rule covers, and exactly how a disclosure must annualise the rate, change over time: check current rules.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; limits</summary>
+          <p>Installments are equal and evenly spaced, the first one a full period after you receive the money. A flat-rate total is split into equal installments rounded to the paisa or centavo; the last installment absorbs the rounding.</p>
+          <p>A year is 12 months, 26 fortnights, 52 weeks or 365 daily installments. A flat rate quoted per month is 12 × that rate per year.</p>
+          <p>Upfront fees and charges are counted as deducted from the amount you receive on day one. Enter the total — processing fee, documentation, insurance you were made to buy, and any tax on them.</p>
+          <p>For a reducing-rate quote, the table charges interest on the opening balance each period at the rate you entered, and the last installment clears whatever is left. For a flat-rate or installment quote, the balance after each installment is the value of the installments still to come at the true rate, so each row’s interest is the opening balance × that rate, to within a paisa or two.</p>
+          <p>Money is held as whole paise/centavos — never as binary fractions. Only the rate search uses floating point, because a rate is not money.</p>
+          <p>Not modelled: moratoriums and balloon payments, advance installments, security deposits, floating rates, daily-reducing vs monthly-reducing conventions, prepayment or late-payment charges, and step-up or seasonal schedules.</p>
+          <p>Your offers are saved only in this browser (local storage). Nothing is sent anywhere. Switching currency changes the symbol and number grouping; it does not convert amounts.</p>
+        </details>
+
+        <div class="note">A check on a quote, not financial or legal advice. Ask the lender for the written APR or effective interest rate and the repayment schedule, and compare them with these figures before you sign.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/flat-vs-reducing-apr-exposer">Source</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/apr.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

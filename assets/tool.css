@@ -1,0 +1,53 @@
+/* Tool-specific layout on top of the shared Open MSME style.css. */
+[hidden] { display:none !important; }
+.fine { font-size:.8rem; color:var(--ink-3); margin:8px 0 0; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+.toolbar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:24px 0 18px; }
+.toolbar .sp { margin-left:auto; }
+.btn:disabled { opacity:.5; cursor:not-allowed; }
+
+.mgrid { display:grid; grid-template-columns:1fr; gap:18px; }
+@media (min-width:860px){ .mgrid { grid-template-columns:1fr 1fr; } }
+.mgrid > * { min-width:0; }
+.ohead { display:flex; gap:10px; align-items:center; margin-bottom:14px; }
+.ohead .oname { flex:1; font-weight:700; }
+.ohead .rm { padding:8px 12px; font-size:.82rem; }
+.offer.best { border-color:var(--ok); box-shadow:0 0 0 1px var(--ok); }
+
+.mres { border-top:1px solid var(--line); padding-top:12px; margin-top:4px; }
+.mres .k { font-size:.8rem; color:var(--ink-3); }
+.mrate { font-size:1.9rem; font-weight:800; letter-spacing:-.02em; color:var(--tool-text); font-variant-numeric:tabular-nums; line-height:1.2; }
+.mres p { margin:6px 0 0; font-size:.88rem; color:var(--ink-2); }
+.badge { display:inline-block; font-family:var(--mono); font-size:.7rem; font-weight:600; padding:2px 8px; border-radius:999px; border:1px solid var(--ok); color:var(--ok); margin-left:8px; vertical-align:middle; white-space:nowrap; }
+.errs { border-left-color:var(--bad); }
+.errs ul { margin:0; padding-left:18px; }
+
+section.card.wide { margin-top:22px; }
+.verdict { margin:0 0 10px; color:var(--ink-2); }
+.tablewrap { overflow-x:auto; margin-top:10px; }
+.breakdown th { font-size:.8rem; color:var(--ink-2); vertical-align:bottom; }
+.breakdown th[scope=row] { font-weight:500; font-size:.88rem; }
+#compare td.num, #amort td.num { white-space:nowrap; }
+#compare th.num { white-space:normal; min-width:9.5em; }
+#compare tr.total th { font-weight:700; color:var(--ink); border-top:2px solid var(--line-2); border-bottom:none; }
+#compare td.best { color:var(--ok); font-weight:700; }
+#amort tfoot td, #amort tfoot th { font-weight:700; border-top:2px solid var(--line-2); border-bottom:none; }
+#am-pick { margin-bottom:4px; }
+.rules td { vertical-align:top; font-size:.85rem; color:var(--ink-2); }
+.prose .tablewrap { max-width:none; }
+.prose { max-width:none; }
+.prose > p, .prose > details, .prose > .note, .prose > h2 { max-width:70ch; }
+
+@media print {
+  .toolbar, .rm, #am-pick { display:none; }
+  .mgrid { grid-template-columns:1fr 1fr; }
+  .tablewrap { overflow:visible; }
+}
+
+/* Narrow screens: wide tables scroll inside their wrapper instead of crushing their columns. */
+.rules { min-width:640px; }
+#compare th[scope=row] { min-width:9em; }
+.prose > details.assumptions { margin-top:14px; }
+.offer .row2 { align-items:end; }
+@media (max-width:420px){ .brand .tag { display:none; } .brand, .topbar a.home { white-space:nowrap; } }
